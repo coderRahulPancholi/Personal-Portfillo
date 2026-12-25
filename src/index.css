@@ -1,13 +1,25 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import 'tailwindcss';
+
+@theme {
+  --color-main: #0b0d17;
+  --color-card: #151828;
+  --color-accent: #6c63ff;
+  --color-muted: #9ca3af;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { @apply bg-main font-sans text-muted antialiased; }
+section[id] { scroll-margin-top: 5rem; }
+
+@utility card {
+  @apply rounded-2xl border border-white/6 bg-card;
+}
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-lg border border-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent/80;
+}
+@utility dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(closest-side, black 40%, transparent);
 }

@@ -1,0 +1,116 @@
+%-------------------------------------------------------------------------------
+% Rahul Sharma — Resume
+% Compile: pdflatex Rahul_Sharma_Resume.tex   (or upload to Overleaf)
+% Single column, no graphics or tables, so ATS parsers read it in order.
+%-------------------------------------------------------------------------------
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \pdfgentounicode=1 % searchable, copyable text for ATS
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.55in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\definecolor{accent}{HTML}{4B44C8}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Section headings: small caps, accent rule
+\titleformat{\section}{\large\bfseries\scshape\color{accent}}{}{0pt}{}[\vspace{-6pt}{\color{accent}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={\small\textbullet}}
+
+% \role{Title}{Dates}{Company}{Location or note}
+\newcommand{\role}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{\small #4} \\
+  \end{tabularx}\vspace{-3pt}}
+
+% \project{Name}{Stack}
+\newcommand{\project}[2]{\textbf{#1} \,{\small\textbar\ \textit{#2}}}
+
+\begin{document}
+
+%----------------------------------- HEADER -----------------------------------
+\begin{center}
+  {\Huge\bfseries Rahul Sharma}\\[3pt]
+  {\large AI Automation Developer \& Full Stack Engineer}\\[4pt]
+  \small
+  +91-9358393743 \enspace$\cdot$\enspace
+  \href{mailto:rahulpancholi3937@gmail.com}{rahulpancholi3937@gmail.com} \enspace$\cdot$\enspace
+  Jaipur, Rajasthan
+\end{center}
+
+%----------------------------------- SUMMARY ----------------------------------
+\section{Summary}
+AI Automation Developer and Full Stack Engineer with 3+ years of experience building AI-powered products
+that connect LLMs to real business systems. At Hybrowlabs Technologies I deliver RAG pipelines, LLM
+workflows and web and mobile apps for enterprise clients including EY and Meril, integrating them with
+SAP, payment gateways and LiveKit. Skilled across React, Next.js, React Native, Python, FastAPI, Frappe and Laravel.
+
+%---------------------------------- EXPERIENCE --------------------------------
+\section{Experience}
+
+\role{AI Automation Developer \& Full Stack Engineer}{Jul 2024 -- Present}
+     {Hybrowlabs Technologies}{Service-based company}
+\begin{itemize}
+  \item \textbf{EY:} Contributing to AI automation and integration work across multiple projects.
+  \item \textbf{Meril -- Bigstt:} Worked on the React Native (Expo) mobile app and implemented its RAG pipeline.
+  \item \textbf{Meril -- Distributor Management System:} Contributed to a multi-tenant platform covering the
+        distributor order flow, with SAP integration built on Frappe and Laravel.
+  \item \textbf{Meril -- Budget Dashboard:} Developed the frontend.
+  \item Integrated LiveKit meetings and payment gateways across client applications.
+\end{itemize}
+
+\vspace{4pt}
+\role{Full Stack Developer}{Oct 2023 -- Jun 2024}
+     {Symita Inc.}{Product-based company}
+\begin{itemize}
+  \item Worked on a healthcare application connecting patients and practitioners, using React.js and
+        FHIR for healthcare data exchange.
+  \item Integrated Stripe for payments and focused on user interface and experience design.
+\end{itemize}
+
+%----------------------------------- PROJECTS ---------------------------------
+\section{Projects}
+\begin{itemize}
+  \item \project{Botwing Labs}{Next.js, Vercel} \hfill \href{https://www.botwinglabs.com/}{botwinglabs.com}\\
+        Built the website for a Jaipur robotics and STEM lab, presenting its robotics programme,
+        competition support, prototyping services and enquiries.
+  \item \project{Safarwaala -- AI Travel Platform}{Next.js, Frappe, Node.js, AI Agent}\\
+        Built the full stack platform with an AI travel agent for personalised itineraries, instant cost
+        estimates and booking, and automated lead creation for guest users.
+  \item \project{LinkedIn Applicant Automation}{React.js, Chrome API, IndexedDB, Frappe, Gen AI}\\
+        Built a Chrome extension that extracts candidate resumes, caches them in IndexedDB and uploads them
+        to Frappe, where Gen AI evaluates candidates and generates structured profiles.
+  \item \project{AI Content Automation Platform}{Next.js, Python, Frappe}\\
+        Built LLM workflows with custom prompt templates, plus APIs and UI for generating, scheduling and
+        exporting blogs, captions, emails and product descriptions.
+\end{itemize}
+
+%------------------------------------ SKILLS ----------------------------------
+\section{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Generative AI:}  & LLMs, RAG Pipelines, LangChain, AI Agents, Prompt Engineering, OpenAI APIs, Workflow Automation \\
+  \textbf{Frontend \& Mobile:} & React.js, Next.js, React Native, Expo, Tailwind CSS, Ant Design \\
+  \textbf{Backend:}        & Python, FastAPI, Frappe, Laravel, Node.js, Express.js \\
+  \textbf{Integrations:}   & SAP, Stripe, Payment Gateways, LiveKit, FHIR, REST APIs, WebSocket, Chrome Extension API \\
+  \textbf{Data \& Tools:}  & MongoDB, MySQL, IndexedDB, Multi-tenant Architecture, Git, Vercel, Agile \\
+\end{tabularx}
+
+%----------------------------------- EDUCATION --------------------------------
+\section{Education}
+\role{Bachelor of Science in Mathematics}{2022}
+     {SS Jain Subodh PG College}{Rajasthan, India}
+
+\end{document}
